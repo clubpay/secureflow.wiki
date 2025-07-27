@@ -4,7 +4,7 @@ This page provides quick fixes for the most common security findings detected by
 
 ## 🧪 Anchore Grype (Outdated Dependencies)
 
-**Common Finding:** Vulnerable packages due to known CVEs or GitHub Security Advisories (GHSA).
+Vulnerable packages due to known CVEs or GitHub Security Advisories (GHSA).
 
 ### ✅ Quick Fix
 - Upgrade the vulnerable dependency to the **latest patched version**.
@@ -97,8 +97,6 @@ Any hardcoded credential: password, API key, token, etc.
 - Remove the hardcoded secret from your code immediately.
 - Use a **Vault** service for storing and accessing secrets securely.
 
-[Learn more about Vault →](#) <!-- Update with actual link -->
-
 ---
 
 ### ⚠️ Skipping False Positives
@@ -116,8 +114,6 @@ const token = "ghp_fakeToken" // gitleaks:allow
 ```java
 private static final String API_KEY = "sk_test_123"; // gitleaks:allow
 ```
-
-⚠️ Only works for **inline** secrets — not full code blocks.
 
 ---
 
@@ -209,6 +205,6 @@ paymentWindow.document.body.innerHTML = t('loading...') // nosemgrep
 ## 📘 References
 
 - [Anchore Grype](https://github.com/anchore/grype)
-- [KICS Docs](https://docs.kics.io)
+- [KICS](https://docs.kics.io)
 - [GitLeaks](https://github.com/gitleaks/gitleaks)
 - [Semgrep](https://github.com/semgrep/semgrep)

@@ -1,5 +1,3 @@
-# 🛠️ Fix in Flash: Patch Common Security Issues in Seconds
-
 This page provides quick fixes for the most common security findings detected by our SecureFlow and managed through DefectDojo.
 
 ---

@@ -125,18 +125,60 @@ private static final String API_KEY = "sk_test_123"; // gitleaks:allow
 
 ### 💥 SQL Injection (SQLi)
 **✅ Fix:**
-Use parameterized queries or prepared statements:
+Use parameterized queries or prepared statements to avoid unsafe string concatenation.
 
 ```go
+// Go - parameterized query
 db.Query("SELECT * FROM users WHERE id = ?", userID)
 ```
 
----
+```python
+# Python - using parameterized queries with psycopg2
+cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
+```
+
+```java
+// Java - PreparedStatement
+PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users WHERE id = ?");
+stmt.setInt(1, userId);
+```
+
+**🧠 Tips:**
+- Avoid string building like `"... WHERE id = " + userInput`
+- Use ORMs that enforce parameterization
+- Sanitize and validate all inputs
+
 
 ### 🛣️ Path Traversal  
 **✅ Fix:**
-- Sanitize user input paths.
-- Use secure APIs to resolve paths safely.
+Prevent users from accessing unintended files by validating paths and using safe file APIs.
+
+```javascript
+// Node.js - use path.join and validate base directory
+const path = require('path');
+const safeBase = '/app/uploads';
+const userInput = req.query.filename;
+const resolvedPath = path.resolve(safeBase, userInput);
+
+if (!resolvedPath.startsWith(safeBase)) {
+  return res.status(400).send('Invalid file path');
+}
+```
+
+```python
+# Python - validate path with pathlib
+from pathlib import Path
+
+base_dir = Path("/app/uploads")
+requested = base_dir / user_input
+if not requested.resolve().is_relative_to(base_dir.resolve()):
+    raise ValueError("Unauthorized path access")
+```
+
+**🧠 Tips:**
+- Never trust user-supplied file paths
+- Restrict file access to known safe directories
+- Normalize and validate paths before use
 
 ---
 
@@ -162,14 +204,11 @@ exec.Command("date") // nosemgrep
 ```ts
 paymentWindow.document.body.innerHTML = t('loading...') // nosemgrep
 ```
-
-⚠️ Only works for **inline skipping** — avoid overuse.
-
 ---
 
 ## 📘 References
 
-- [DefectDojo Documentation](https://defectdojo.github.io/)
+- [Anchore Grype](https://github.com/anchore/grype)
 - [KICS Docs](https://docs.kics.io)
-- [GitLeaks GitHub](https://github.com/gitleaks/gitleaks)
-- [Semgrep Rules](https://semgrep.dev/r)
+- [GitLeaks](https://github.com/gitleaks/gitleaks)
+- [Semgrep](https://github.com/semgrep/semgrep)

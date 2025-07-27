@@ -1,8 +1,6 @@
-# 🛠️ Fast Fixes: Common Security Findings
+# 🛠️ Fix in Flash: Patch Common Security Issues in Seconds
 
-This page provides quick fixes for the most common security findings detected by our DevSecOps scanners and managed through DefectDojo.
-
-If you see a finding under the `Found by` column in DefectDojo, use this guide to quickly find a solution based on the scanner name.
+This page provides quick fixes for the most common security findings detected by our SecureFlow and managed through DefectDojo.
 
 ---
 
